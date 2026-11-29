@@ -1,21 +1,12 @@
-const { ApolloServer, gql } = require('apollo-server');
+import { ApolloServer } from '@apollo/server';
+import { startStandaloneServer } from '@apollo/server/standalone';
 
-const typeDefs = gql`
-  type Query {
-    nombre: String
-  }
-`;
-
-const resolvers = {
-  Query: {
-    nombre: (root, args, context) => {
-      return 'Edu Lazaro';
-    }
-  }
-}
+import { typeDefs, resolvers } from './schema.js';
 
 const servidor = new ApolloServer({ typeDefs, resolvers });
 
-servidor.listen().then(({ url }) => {
-  console.log(`El servidor está esperando en la URL ${url}`);
+const { url } = await startStandaloneServer(servidor, {
+  listen: { port: 4000 },
 });
+
+console.log(`El servidor está esperando en la URL ${url}`);

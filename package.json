@@ -1,19 +1,27 @@
 {
   "name": "tutorial-apollo-server",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Tutorial de Apollo Server",
+  "private": true,
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "\u001b[C"
+    "start": "node index.js",
+    "test": "vitest run"
   },
   "author": "Edu Lazaro",
   "license": "ISC",
+  "engines": {
+    "node": ">=22.12"
+  },
   "dependencies": {
-    "apollo-server": "^2.14.4",
-    "graphql": "^15.1.0"
+    "@apollo/server": "^5.5.2",
+    "graphql": "^16.15.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@graphql-tools/utils": "^12.1.0"
   }
 }
